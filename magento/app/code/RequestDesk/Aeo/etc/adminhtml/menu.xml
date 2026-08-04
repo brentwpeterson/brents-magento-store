@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO - Admin Menu
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="RequestDesk_Aeo::aeo"
+             title="RequestDesk AEO"
+             module="RequestDesk_Aeo"
+             sortOrder="90"
+             resource="RequestDesk_Aeo::aeo"
+             parent="Magento_Backend::content"/>
+        <add id="RequestDesk_Aeo::grid"
+             title="AEO Scores"
+             module="RequestDesk_Aeo"
+             sortOrder="10"
+             action="requestdesk_aeo/grid/index"
+             resource="RequestDesk_Aeo::grid"
+             parent="RequestDesk_Aeo::aeo"/>
+    </menu>
+</config>

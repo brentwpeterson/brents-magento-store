@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO - Product Page Schema (Luma reference)
+ *
+ * Outputs AEO JSON-LD on the product page for the default (Luma) theme.
+ * The Hyva equivalent lives under the hyva_default handle - see FRONTEND.md.
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="requestdesk.aeo.product.schema"
+                   template="RequestDesk_Aeo::product/schema.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">RequestDesk\Aeo\ViewModel\ProductSchema</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

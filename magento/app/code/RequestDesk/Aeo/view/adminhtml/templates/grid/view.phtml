@@ -1,0 +1,71 @@
+<?php
+/**
+ * RequestDesk AEO - Score Detail Template
+ *
+ * @var \RequestDesk\Aeo\Block\Adminhtml\Grid\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$record = $block->getRecord();
+$categories = $block->getCategories();
+$suggestions = $block->getSuggestions();
+$score = $record->getData('aeo_score');
+?>
+<div class="requestdesk-aeo-detail">
+    <?php if (!$record->getId()): ?>
+        <div class="message message-error"><?= $escaper->escapeHtml(__('No AEO record found for this product.')) ?></div>
+    <?php else: ?>
+        <h2>
+            <?= $escaper->escapeHtml($record->getData('product_name')) ?>
+            <small>(<?= $escaper->escapeHtml($record->getData('sku')) ?>)</small>
+        </h2>
+
+        <p>
+            <strong><?= $escaper->escapeHtml(__('AEO Score:')) ?></strong>
+            <?= $score !== null ? (int) $score : $escaper->escapeHtml(__('Not scored yet')) ?><?= $score !== null ? '/100' : '' ?>
+            &nbsp;|&nbsp;
+            <strong><?= $escaper->escapeHtml(__('Backend:')) ?></strong>
+            <?= $escaper->escapeHtml($record->getData('backend_used') ?: '—') ?>
+            &nbsp;|&nbsp;
+            <strong><?= $escaper->escapeHtml(__('Revenue:')) ?></strong>
+            <?= $escaper->escapeHtml((string) $record->getData('revenue')) ?>
+        </p>
+
+        <?php if ($categories): ?>
+            <h3><?= $escaper->escapeHtml(__('Category Breakdown')) ?></h3>
+            <table class="data-grid">
+                <thead>
+                    <tr>
+                        <th><?= $escaper->escapeHtml(__('Category')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Score')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Summary')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($categories as $key => $category): ?>
+                        <tr>
+                            <td><?= $escaper->escapeHtml($block->labelForCategory((string) $key)) ?></td>
+                            <td><?= (int) ($category['score'] ?? 0) ?></td>
+                            <td><?= $escaper->escapeHtml((string) ($category['summary'] ?? '')) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+
+        <?php if ($suggestions): ?>
+            <h3><?= $escaper->escapeHtml(__('Recommendations')) ?></h3>
+            <ul>
+                <?php foreach ($suggestions as $suggestion): ?>
+                    <li><?= $escaper->escapeHtml((string) $suggestion) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <p>
+        <a class="action-secondary" href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>">
+            <?= $escaper->escapeHtml(__('Back to AEO Scores')) ?>
+        </a>
+    </p>
+</div>

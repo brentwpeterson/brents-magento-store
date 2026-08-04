@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO Dependency Injection Configuration
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Score result DTO -->
+    <preference for="RequestDesk\Aeo\Api\Data\ScoreResultInterface"
+                type="RequestDesk\Aeo\Model\Score\Result"/>
+
+    <!-- Scorer selection: the provider resolves the configured backend to one
+         of the registered scorers. Add a new backend by adding a scorer here. -->
+    <type name="RequestDesk\Aeo\Model\Scorer\ScorerProvider">
+        <arguments>
+            <argument name="scorers" xsi:type="array">
+                <item name="heuristic" xsi:type="object">RequestDesk\Aeo\Model\Scorer\HeuristicScorer</item>
+                <item name="claude" xsi:type="object">RequestDesk\Aeo\Model\Scorer\ClaudeScorer</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Admin grid data source -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="requestdesk_aeo_data_listing_data_source" xsi:type="string">RequestDesk\Aeo\Model\ResourceModel\AeoData\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="RequestDesk\Aeo\Model\ResourceModel\AeoData\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">requestdesk_aeo_data</argument>
+            <argument name="resourceModel" xsi:type="string">RequestDesk\Aeo\Model\ResourceModel\AeoData</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- CLI: score products from the command line -->
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="requestdesk_aeo_score" xsi:type="object">RequestDesk\Aeo\Console\Command\ScoreCommand</item>
+                <item name="requestdesk_aeo_sync" xsi:type="object">RequestDesk\Aeo\Console\Command\SyncCatalogCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

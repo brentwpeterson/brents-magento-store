@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO - Admin Routes
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="requestdesk_aeo" frontName="requestdesk_aeo">
+            <module name="RequestDesk_Aeo" before="Magento_Backend"/>
+        </route>
+    </router>
+</config>

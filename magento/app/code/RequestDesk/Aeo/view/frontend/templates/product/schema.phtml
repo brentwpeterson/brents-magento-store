@@ -1,0 +1,21 @@
+<?php
+/**
+ * RequestDesk AEO - Product Schema Template (Luma reference)
+ *
+ * Renders the AEO JSON-LD for the current product. The ViewModel builds the
+ * payload; this template only prints it. The Hyva version is identical in
+ * spirit — same ViewModel call, Hyva-compatible wrapper.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \RequestDesk\Aeo\ViewModel\ProductSchema $viewModel */
+$viewModel = $block->getData('view_model');
+$jsonLd = $viewModel ? $viewModel->getJsonLd() : '';
+?>
+<?php if ($jsonLd !== ''): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $jsonLd ?>
+    </script>
+<?php endif; ?>

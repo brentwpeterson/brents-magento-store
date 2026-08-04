@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO - Admin Configuration
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- Shared RequestDesk tab; merges with other RequestDesk modules if present. -->
+        <tab id="requestdesk" translate="label" sortOrder="400">
+            <label>RequestDesk</label>
+        </tab>
+
+        <section id="requestdesk_aeo" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>AEO Scoring</label>
+            <tab>requestdesk</tab>
+            <resource>RequestDesk_Aeo::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable AEO Scoring</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable or disable AEO scoring of product pages.</comment>
+                </field>
+            </group>
+
+            <group id="scoring" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Scoring Backend</label>
+
+                <field id="backend" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Score Source</label>
+                    <source_model>RequestDesk\Aeo\Model\Config\Source\Backend</source_model>
+                    <comment><![CDATA[How each product page is scored. <b>Local Heuristic</b> is free and offline. <b>Claude (direct)</b> calls the Anthropic API with your key. <b>RequestDesk</b> is coming soon.]]></comment>
+                </field>
+
+                <field id="anthropic_api_key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Anthropic API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[Required only for the Claude (direct) backend. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>.]]></comment>
+                    <depends>
+                        <field id="backend">claude</field>
+                    </depends>
+                </field>
+
+                <field id="claude_model" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Claude Model</label>
+                    <comment>Model ID for the Claude backend. Defaults to the cheapest current model, Haiku 4.5.</comment>
+                    <depends>
+                        <field id="backend">claude</field>
+                    </depends>
+                </field>
+
+                <field id="min_content_length" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Minimum Content Length</label>
+                    <comment>Products with less descriptive text than this (characters, tags stripped) are still scored, but flagged as thin.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

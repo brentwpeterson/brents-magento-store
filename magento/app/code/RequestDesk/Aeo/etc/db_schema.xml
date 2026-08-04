@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * RequestDesk AEO Extension - Database Schema
+ *
+ * Table:
+ * - requestdesk_aeo_data: one row per product. Seeded from the catalog with a
+ *   revenue snapshot; the AEO score fields are filled in when the product is
+ *   scored. The grid ranks these rows by revenue and score so the highest-
+ *   earning, lowest-scoring pages surface as content targets.
+ *
+ * @category  RequestDesk
+ * @package   RequestDesk_Aeo
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="requestdesk_aeo_data" resource="default" engine="innodb" comment="RequestDesk AEO Scores">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Product Entity ID"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="64" comment="Product SKU (denormalized)"/>
+        <column xsi:type="varchar" name="product_name" nullable="true" length="255" comment="Product Name (denormalized)"/>
+        <column xsi:type="smallint" name="aeo_score" unsigned="true" nullable="true" comment="AEO Score 0-100 (null = not yet scored)"/>
+        <column xsi:type="varchar" name="backend_used" nullable="true" length="20" comment="Scorer backend (heuristic/claude/requestdesk)"/>
+        <column xsi:type="decimal" name="revenue" scale="4" precision="20" unsigned="false" nullable="false" default="0" comment="Lifetime revenue snapshot"/>
+        <column xsi:type="int" name="order_qty" unsigned="true" nullable="false" default="0" comment="Units sold snapshot"/>
+        <column xsi:type="text" name="categories_json" nullable="true" comment="Per-category sub-scores JSON"/>
+        <column xsi:type="text" name="suggestions_json" nullable="true" comment="Recommendations JSON"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="20" default="pending" comment="Status (pending/scored/failed)"/>
+        <column xsi:type="timestamp" name="last_analyzed" nullable="true" comment="Last Scored At"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="REQUESTDESK_AEO_DATA_ENTITY_ID_CAT_PRD_ENTITY_ID"
+                    table="requestdesk_aeo_data" column="entity_id"
+                    referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="REQUESTDESK_AEO_DATA_AEO_SCORE" indexType="btree">
+            <column name="aeo_score"/>
+        </index>
+        <index referenceId="REQUESTDESK_AEO_DATA_REVENUE" indexType="btree">
+            <column name="revenue"/>
+        </index>
+        <index referenceId="REQUESTDESK_AEO_DATA_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+    </table>
+
+</schema>

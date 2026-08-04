@@ -1,0 +1,28 @@
+{
+    "requestdesk_aeo_data": {
+        "column": {
+            "entity_id": true,
+            "sku": true,
+            "product_name": true,
+            "aeo_score": true,
+            "backend_used": true,
+            "revenue": true,
+            "order_qty": true,
+            "categories_json": true,
+            "suggestions_json": true,
+            "status": true,
+            "last_analyzed": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "REQUESTDESK_AEO_DATA_ENTITY_ID_CAT_PRD_ENTITY_ID": true
+        },
+        "index": {
+            "REQUESTDESK_AEO_DATA_AEO_SCORE": true,
+            "REQUESTDESK_AEO_DATA_REVENUE": true,
+            "REQUESTDESK_AEO_DATA_STATUS": true
+        }
+    }
+}
