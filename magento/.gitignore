@@ -61,6 +61,27 @@ atlassian*
 /pub/media/captcha/*
 /pub/media/sitemap/*
 !/pub/media/sitemap/.htaccess
+
+# Catch-all for pub/media.
+#
+# Everything above enumerates the media directories Magento ships with, and
+# only those. A directory created by anything else falls straight through:
+# pub/media/rd-aeo/ (written by the RequestDesk AEO module) was tracked as
+# ordinary source until 2026-08-04. pub/media is generated and uploaded
+# content whatever the subdirectory happens to be called, so match on that
+# rather than on a list that has to be kept up to date.
+#
+# The negations keep Magento's required .htaccess files committable; the eight
+# already tracked are unaffected either way, since ignore rules do not apply
+# to files git is already tracking.
+# The bare directory negation is load-bearing: git will not re-include a file
+# whose parent directory is excluded, so without it the .htaccess rules below
+# are silently dead.
+/pub/media/**
+!/pub/media/**/
+!/pub/media/.htaccess
+!/pub/media/**/.htaccess
+
 /pub/static/*
 !/pub/static/.htaccess
 
