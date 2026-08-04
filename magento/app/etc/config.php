@@ -387,7 +387,6 @@ return [
         'PayPal_BraintreeGraphQl' => 1,
         'PayPal_BraintreeReward' => 1,
         'RequestDesk_Qa' => 1,
-        'RequestDesk_Blog' => 1,
         'RequestDesk_Aeo' => 1
     ]
 ];
